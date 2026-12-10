@@ -1,0 +1,292 @@
+/* Tools > Axle Agent Approvals. Layout only: components, tones and colours come from axle-ui.css. */
+
+.axle-agent-approvals-wrap .axle-agent-approvals-pause-form {
+	display: inline;
+}
+
+.axle-agent-approvals-wrap .axle-agent-approvals-pause-button {
+	cursor: pointer;
+}
+
+.axle-agent-approvals-paused {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.axle-agent-approvals-paused .axle-agent-approvals-pause-form {
+	margin-inline-start: auto;
+}
+
+.axle-agent-approvals-tabs {
+	margin-bottom: 16px;
+}
+
+.axle-agent-approvals-table td,
+.axle-agent-approvals-table th {
+	vertical-align: top;
+}
+
+.axle-agent-approvals-sub {
+	color: var(--axle-muted);
+	font-size: 12px;
+}
+
+.axle-agent-approvals-status-filter {
+	margin-bottom: 8px;
+}
+
+.axle-agent-approvals-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.axle-agent-approvals-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 16px;
+	align-items: start;
+}
+
+@media (max-width: 1100px) {
+	/* One column, in the order a person needs: what it changes, the decision, then the facts and the raw input. */
+	.axle-agent-approvals-columns {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.axle-agent-approvals-main,
+	.axle-agent-approvals-side {
+		display: contents;
+	}
+
+	.axle-agent-approvals-no-access {
+		order: 0;
+	}
+
+	.axle-agent-approvals-preview {
+		order: 1;
+	}
+
+	.axle-agent-approvals-decide {
+		order: 2;
+	}
+
+	.axle-agent-approvals-facts-card {
+		order: 3;
+	}
+
+	.axle-agent-approvals-input {
+		order: 4;
+	}
+
+	.axle-agent-approvals-result {
+		order: 5;
+	}
+}
+
+.axle-agent-approvals-request-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.axle-agent-approvals-summary {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.axle-agent-approvals-summary--none {
+	color: var(--axle-muted);
+	font-weight: 400;
+}
+
+.axle-agent-approvals-field {
+	margin: 0 0 14px;
+}
+
+.axle-agent-approvals-field__name {
+	margin: 0 0 4px;
+	font-size: 13px;
+}
+
+.axle-agent-approvals-field__diff del,
+.axle-agent-approvals-field__diff ins {
+	max-height: 260px;
+	overflow: auto;
+}
+
+.axle-agent-approvals-input__summary {
+	cursor: pointer;
+	margin: 0;
+}
+
+.axle-agent-approvals-input[open] .axle-agent-approvals-input__summary {
+	margin-bottom: 8px;
+}
+
+.axle-agent-approvals-text-diff table.diff {
+	width: 100%;
+}
+
+/* Code, JSON and diffs read left to right in every language. */
+.axle-agent-approvals-json,
+.axle-agent-approvals-text-diff,
+.axle-agent-approvals-wrap code {
+	direction: ltr;
+	text-align: left;
+	unicode-bidi: isolate;
+}
+
+/* Links in table text are underlined, not told apart by colour alone. */
+.axle-agent-approvals-table td a:not(.button):not(.row-title),
+.axle-agent-approvals-link {
+	text-decoration: underline;
+}
+
+.axle-agent-approvals-link {
+	white-space: nowrap;
+}
+
+.axle-agent-approvals-json {
+	max-height: 360px;
+	overflow: auto;
+	margin: 8px 0;
+	padding: 10px 12px;
+	border-radius: 3px;
+	background: var(--axle-neutral-bg);
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.axle-agent-approvals-decide .axle-agent-approvals-reject {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--axle-border);
+}
+
+.axle-agent-approvals-plan-skip td {
+	color: var(--axle-muted);
+}
+
+.axle-agent-approvals-other li,
+.axle-agent-approvals-calls li {
+	margin-bottom: 6px;
+}
+
+.axle-agent-approvals-calls .axle-agent-approvals-sub {
+	display: block;
+}
+
+.axle-agent-approvals-rules td {
+	vertical-align: middle;
+}
+
+.axle-agent-approvals-rules .regular-text {
+	width: 100%;
+}
+
+.axle-agent-approvals-rule:has(input[name$="[remove]"]:checked) {
+	opacity: 0.45;
+}
+
+.axle-agent-approvals-known {
+	margin: 8px 0 16px;
+}
+
+.axle-agent-approvals-known summary {
+	cursor: pointer;
+}
+
+/* Small screens: each row becomes a card, each cell labelled, as core's list tables do. */
+@media screen and (max-width: 782px) {
+	.axle-agent-approvals-stack,
+	.axle-agent-approvals-stack tbody,
+	.axle-agent-approvals-stack tr,
+	.axle-agent-approvals-stack td {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	.axle-agent-approvals-stack thead {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.axle-agent-approvals-stack tr {
+		padding: 8px 0;
+		border-bottom: 1px solid var(--axle-border);
+	}
+
+	.axle-agent-approvals-stack td {
+		padding: 4px 12px;
+	}
+
+	.axle-agent-approvals-stack td[data-colname]::before {
+		content: attr(data-colname);
+		display: block;
+		margin-bottom: 2px;
+		color: var(--axle-neutral-text);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.axle-agent-approvals-rules .regular-text,
+	.axle-agent-approvals-rules select {
+		width: 100%;
+		max-width: none;
+	}
+
+	.axle-agent-approvals-filters select,
+	.axle-agent-approvals-filters input[type="search"] {
+		flex: 1 1 100%;
+		max-width: none;
+	}
+}
+
+.axle-agent-approvals-side .axle-facts {
+	grid-template-columns: minmax(6em, max-content) 1fr;
+	gap: 6px 16px;
+}
+
+/* The shared danger button text (#d63638) is 4.4:1 on core's grey button, under the 4.5:1 AA bar. Use the darker error text until axle-ui.css does. */
+.axle-agent-approvals-wrap .button.axle-button--danger {
+	color: var(--axle-error-text);
+}
+
+/* Policies: a jump list to each card. */
+.axle-agent-approvals-jump {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 0 0 16px;
+}
+
+.axle-agent-approvals-jump__label {
+	font-weight: 600;
+}
+
+.axle-agent-approvals-jump__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.axle-agent-approvals-policies .axle-card {
+	scroll-margin-top: 48px;
+}

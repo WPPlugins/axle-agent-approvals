@@ -1,0 +1,97 @@
+/* Agent changes panel in the block editor. Uses the editor's own look: components and tokens come from WordPress. */
+
+.axle-agent-approvals-editor-panel p {
+	margin: 0 0 8px;
+}
+
+.axle-agent-approvals-editor-change__line {
+	font-weight: 600;
+}
+
+.axle-agent-approvals-editor-note {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.axle-agent-approvals-editor-error {
+	color: #cc1818;
+	font-weight: 500;
+}
+
+.axle-agent-approvals-editor-warning {
+	margin: 0 0 8px;
+	padding: 8px 10px;
+	border-inline-start: 4px solid #dba617;
+	background: #fcf9e8;
+	color: #1e1e1e;
+	font-size: 12px;
+}
+
+.axle-agent-approvals-editor-fields {
+	margin: 8px 0;
+	max-height: 320px;
+	overflow: auto;
+}
+
+.axle-agent-approvals-editor-diff {
+	margin: 0 0 12px;
+}
+
+.axle-agent-approvals-editor-diff__side {
+	margin-top: 4px;
+	padding: 6px 8px;
+	border-radius: 2px;
+	border-inline-start: 3px solid transparent;
+	font-size: 12px;
+}
+
+.axle-agent-approvals-editor-diff__side--before {
+	background: #fcf0f1;
+	border-inline-start-color: #cc1818;
+}
+
+.axle-agent-approvals-editor-diff__side--after {
+	background: #edfaef;
+	border-inline-start-color: #007017;
+}
+
+.axle-agent-approvals-editor-diff__label {
+	display: block;
+	margin-bottom: 2px;
+	color: #1e1e1e;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.axle-agent-approvals-editor-diff__text {
+	white-space: pre-wrap;
+	word-break: break-word;
+	color: #1e1e1e;
+}
+
+.axle-agent-approvals-editor-actions,
+.axle-agent-approvals-editor-confirm {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 0;
+}
+
+.axle-agent-approvals-editor-confirm > p,
+.axle-agent-approvals-editor-confirm > label,
+.axle-agent-approvals-editor-confirm > textarea,
+.axle-agent-approvals-editor-actions > p {
+	flex: 1 1 100%;
+}
+
+.axle-agent-approvals-editor-held {
+	margin: 0 0 16px;
+	padding: 0 0 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.axle-agent-approvals-editor-reload {
+	margin-top: 12px;
+}
